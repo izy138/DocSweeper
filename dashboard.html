@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doc Sweep — Dashboard</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand">
+        <span class="mark"></span>
+        <span>Doc Sweep</span>
+      </div>
+
+      <nav class="app-links" id="appLinks"></nav>
+
+      <div class="rail-section">
+        <h3>Filter</h3>
+        <button class="filter-btn active" data-filter="all">All docs</button>
+        <button class="filter-btn" data-filter="untitled">Needs a title</button>
+        <button class="filter-btn" data-filter="starred">Starred</button>
+      </div>
+
+      <div class="rail-section rail-status">
+        <span id="connStatus">Connecting…</span>
+      </div>
+    </aside>
+
+    <main class="content">
+      <header class="content-head">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search titles &amp; contents…"
+          class="search-input"
+        />
+        <button id="refreshBtn" class="ghost-btn" title="Refresh">Refresh</button>
+      </header>
+
+      <div id="bulkBar" class="bulk-bar hidden">
+        <label class="select-all-label">
+          <input type="checkbox" id="selectAllCheckbox" />
+          <span id="selectionCount">0 selected</span>
+        </label>
+        <div class="bulk-actions">
+          <button id="bulkStarBtn" class="icon-btn" title="Star selected">★ Star</button>
+          <div class="move-wrap">
+            <button id="bulkMoveBtn" class="icon-btn" title="Move selected to folder">Move</button>
+            <div id="bulkMoveMenu" class="move-menu hidden"></div>
+          </div>
+          <button id="bulkTrashBtn" class="icon-btn danger" title="Trash selected">Delete</button>
+          <button id="bulkClearBtn" class="ghost-btn small">Clear</button>
+        </div>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <p>Nothing here. Try clearing your search or filter.</p>
+      </div>
+
+      <ul id="docList" class="doc-list"></ul>
+
+      <div class="load-more-wrap">
+        <button id="loadMoreBtn" class="ghost-btn hidden">Load more</button>
+        <span id="loadingLine" class="loading-line hidden">Loading…</span>
+      </div>
+    </main>
+  </div>
+
+  <!-- card template -->
+  <template id="docCardTemplate">
+    <li class="doc-card" data-file-id="">
+      <input type="checkbox" class="doc-select" title="Select" />
+      <div class="doc-main">
+        <div class="doc-title-row">
+          <input class="doc-title" spellcheck="false" />
+          <span class="untitled-flag hidden">needs a title</span>
+        </div>
+        <div class="doc-meta">
+          <span class="doc-modified"></span>
+          <span class="doc-pages" title="Estimated from word count">…</span>
+          <span class="doc-folder"></span>
+        </div>
+      </div>
+      <p class="doc-preview">Loading preview…</p>
+      <div class="doc-actions">
+        <button class="icon-btn star-btn" title="Star">★</button>
+        <button class="icon-btn open-btn" title="Open in Docs">Open</button>
+        <div class="move-wrap">
+          <button class="icon-btn move-btn" title="Move to folder">Move</button>
+          <div class="move-menu hidden"></div>
+        </div>
+        <button class="icon-btn danger trash-btn" title="Move to trash">Delete</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

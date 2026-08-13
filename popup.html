@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Doc Sweep</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="popup-head">
+      <span class="mark"></span>
+      <h1>Doc Sweep</h1>
+    </header>
+
+    <button id="openDashboard" class="primary-btn">
+      Open dashboard
+      <span class="hint">preview, label &amp; clean up your Docs</span>
+    </button>
+
+    <div class="app-grid" id="appGrid">
+      <!-- filled by popup.js -->
+    </div>
+
+    <footer class="popup-foot">
+      <span id="statusLine">Not connected</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
